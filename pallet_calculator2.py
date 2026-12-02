@@ -4,7 +4,6 @@ from tkinter import messagebox
 
 def calculate_pallets():
     try:
-        # Inputs
         unit_length = float(entry_length.get())
         unit_breadth = float(entry_breadth.get())
         unit_height = float(entry_height.get())
@@ -13,7 +12,6 @@ def calculate_pallets():
         stack_option = stack_var.get()
         allow_stacking = stack_option == "Yes"
 
-        # Constants
         pallet_sizes = [
             (120, 80),
             (120, 100),
@@ -26,11 +24,9 @@ def calculate_pallets():
 
         unit_weight = total_weight / total_units_required
 
-        # Clear output
         output_text.delete(1.0, tk.END)
         output_text.insert(tk.END, "Number of pallets required for each size:\n\n")
 
-        # Calculation for each pallet size
         for pallet_length, pallet_breadth in pallet_sizes:
             units_length = int(pallet_length // unit_length)
             units_breadth = int(pallet_breadth // unit_breadth)
@@ -42,7 +38,7 @@ def calculate_pallets():
             units_based_on_weight = int(pallet_weight_limit // unit_weight)
             units_per_pallet = min(units_per_layer, units_based_on_weight)
 
-            final_height = unit_height  # Default to single layer height
+            final_height = unit_height  
 
             if allow_stacking:
                 units_in_height_by_height_limit = int(pallet_height_limit // unit_height)
@@ -60,7 +56,6 @@ def calculate_pallets():
             wasted_length = pallet_length - (units_length * unit_length)
             wasted_breadth = pallet_breadth - (units_breadth * unit_breadth)
 
-            # Display results for current pallet size
             output_text.insert(
                 tk.END,
                 f"Pallet ({pallet_length}x{pallet_breadth} cm):\n"
@@ -79,12 +74,10 @@ def calculate_pallets():
         messagebox.showerror("Input Error", f"Please enter valid inputs: {e}")
 
 
-# GUI Setup
 root = tk.Tk()
 root.title("Pallet Calculator")
 root.geometry("600x600")
 
-# Input Fields
 tk.Label(root, text="Enter shipper dimensions (cm)").grid(row=0, column=0, columnspan=2, pady=5)
 tk.Label(root, text="Length:").grid(row=1, column=0, sticky="e")
 entry_length = tk.Entry(root)
@@ -110,10 +103,8 @@ tk.Label(root, text="Allow stacking?").grid(row=6, column=0, sticky="e")
 stack_var = tk.StringVar(value="No")
 tk.OptionMenu(root, stack_var, "Yes", "No").grid(row=6, column=1)
 
-# Buttons
 tk.Button(root, text="Calculate", command=calculate_pallets).grid(row=7, column=0, columnspan=2, pady=10)
 
-# Output Text Box
 output_text = tk.Text(root, height=20, width=70)
 output_text.grid(row=8, column=0, columnspan=2, pady=5)
 
